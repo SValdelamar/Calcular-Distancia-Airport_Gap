@@ -1,0 +1,228 @@
+/* ==========================================================================
+   1. Google Fonts & Variables Globales
+   ========================================================================== */
+
+/* Importamos la fuente Poppins desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Definimos variables de color y estilo para fácil mantenimiento */
+:root {
+    --color-primario: #007BFF; /* Un azul vibrante para elementos interactivos */
+    --color-primario-hover: #0056b3;
+    --color-fondo: #f0f4f8; /* Un gris muy claro y suave */
+    --color-superficie: #ffffff; /* Blanco para las tarjetas y contenedores */
+    --color-texto: #333333;
+    --color-texto-secundario: #555555;
+    --color-error: #e74c3c;
+    --color-exito: #2ecc71;
+    --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --borde-radio: 12px;
+    --transicion-rapida: all 0.3s ease;
+}
+
+/* ==========================================================================
+   2. Estilos Base y Tipografía
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo);
+    /* Degradado sutil para un fondo más dinámico */
+    background-image: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: var(--color-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+/* ==========================================================================
+   3. Contenedor Principal
+   ========================================================================== */
+
+/* Creamos un contenedor principal para centrar el contenido */
+.calculator-container {
+    background-color: var(--color-superficie);
+    padding: 2.5rem;
+    border-radius: var(--borde-radio);
+    box-shadow: var(--sombra-suave);
+    width: 100%;
+    max-width: 500px; /* Ancho máximo para mantener la legibilidad en pantallas grandes */
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. Títulos y Textos
+   ========================================================================== */
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--color-texto);
+    position: relative;
+    display: inline-block; /* Para que el pseudo-elemento se posicione correctamente */
+}
+
+/* Icono de avión junto al título usando un pseudo-elemento */
+h1::after {
+    content: ' ✈️'; /* Emoji de avión */
+    font-size: 1.6rem;
+    vertical-align: middle;
+}
+
+
+/* ==========================================================================
+   5. Formulario y sus Componentes
+   ========================================================================== */
+
+#airportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Espacio entre los campos del formulario */
+}
+
+/* Contenedor para cada grupo de label + input */
+.form-group {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: var(--transicion-rapida);
+    text-transform: uppercase; /* Para que los códigos IATA siempre estén en mayúsculas */
+}
+
+input[type="text"]::placeholder {
+    color: #aaa;
+    text-transform: none;
+}
+
+/* Efecto de foco sutil en los inputs */
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+button[type="submit"] {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicion-rapida);
+    margin-top: 1rem; /* Espacio extra antes del botón */
+}
+
+/* Efecto hover para el botón */
+button[type="submit"]:hover {
+    background-color: var(--color-primario-hover);
+    transform: translateY(-2px); /* Eleva el botón sutilmente */
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.25);
+}
+
+
+/* ==========================================================================
+   6. Áreas de Resultados y Errores con Animación
+   ========================================================================== */
+
+/* Keyframes para la animación de aparición */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-area {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: var(--borde-radio);
+    text-align: left;
+    display: none; /* Oculto por defecto */
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+#resultados {
+    background-color: #eaf6ff; /* Un azul muy claro para el éxito */
+    border: 1px solid #bde0ff;
+}
+
+#error {
+    background-color: #fbeae9; /* Un rojo claro para errores */
+    border: 1px solid #f5c6cb;
+    color: var(--color-error);
+    font-weight: 600;
+}
+
+#resultados h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.5rem;
+}
+
+#resultados p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+
+#resultados p strong {
+    color: var(--color-texto);
+}
+
+
+/* ==========================================================================
+   7. Responsividad
+   ========================================================================== */
+
+@media (max-width: 576px) {
+    .calculator-container {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h1::after {
+        font-size: 1.3rem;
+    }
+
+    input[type="text"], button[type="submit"] {
+        font-size: 0.95rem;
+    }
+}
